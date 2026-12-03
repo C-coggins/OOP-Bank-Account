@@ -8,6 +8,11 @@ from banking import Transaction
 
 
 def test_call_transaction():
-    treansaction1 = Transaction()
     assert True
+
+def test_valid_pass_Amount():
+    transasction1 = Transaction(100)
+    assert transasction1.amount == 100
+
+
 

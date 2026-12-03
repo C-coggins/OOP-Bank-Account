@@ -5,12 +5,20 @@ Chris Coggins Nov 30/2026
 This program creates the back end functionality to implement a basic Bank account including transactional processes (deposit, withdrawal, and balance information)
 '''
 
-class Transaction:
-    pass
+class Transaction():
+    def __init__(self, amount):
+        self.amount = amount
 
+    def __str__(self):
+        return f"str:,{self.amount:.2f}"
+
+    def __repr__(self):
+        return f"repr:Transaction(amount={self.amount!r})"
 
 def main():
-    Ttransaction1 = Transaction()
+    transaction1 = Transaction(10)
+    print(transaction1)
+    print(f'{transaction1 !r}')
 
 if (__name__ == "__main__"):
     main()
