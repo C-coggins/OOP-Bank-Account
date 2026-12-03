@@ -29,13 +29,18 @@ class Transaction(): # represents a single monetary transaction
 
 class Account(): #represents a single account
     def __init__(self):  # Represents a single instance of a single account
-        self.transactions = []
+        self.transactions = [] # initialize transactions list
 
 
-
+    def deposit(self, amount,timestamp = None): #define deposit method, takes the account, an ammount, and the otional timestamps as parameters
+        transaction = Transaction(amount,timestamp) # cretae the transaction object
+        self.transactions.append((transaction.amount, transaction.timestamp)) # append the trnsaction object to the teansaction list
+        print(f'{self.transactions}')
 
 def main():
     account1 = Account()
+    account1.deposit(100, )
+    account1.deposit(150, )
 
 
 if (__name__ == "__main__"):

@@ -35,3 +35,8 @@ def test_call_account():
 def test_call_account_empty_transactions():
     account1 = Account()
     assert account1.transactions == []
+
+def test_call_account_single_transaction():
+    account1 = Account()
+    account1.deposit(100)
+    assert account1.transactions [0],[0] == [100]
