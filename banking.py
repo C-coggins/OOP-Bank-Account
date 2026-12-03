@@ -4,7 +4,7 @@ Chris Coggins Nov 30/2026
 
 This program creates the back end functionality to implement a basic Bank account including transactional processes (deposit, withdrawal, and balance information)
 '''
-
+from dataclasses import dataclass
 from datetime import datetime
 
 class Transaction(): # represents a single monetary transaction
@@ -26,13 +26,17 @@ class Transaction(): # represents a single monetary transaction
     def __repr__(self): # Create the __repr__ representation for the transaction class
         return f"repr:Transaction Date: {self.timestamp!r} Transaction amount:{self.amount!r})"
 
-class Account():
-    pass
+
+class Account(): #represents a single account
+    def __init__(self):  # Represents a single instance of a single account
+        self.transactions = []
+
+
+
 
 def main():
-    transaction1 = Transaction(10, )
-    print(transaction1)
-    print(f'{transaction1 !r}')
+    account1 = Account()
+
 
 if (__name__ == "__main__"):
     main()

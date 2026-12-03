@@ -31,3 +31,7 @@ def test_valid_pass_noTimeStamp(): #Verify if no timestamp is passed return date
 def test_call_account():
     account1 = Account()
     assert True
+
+def test_call_account_empty_transactions():
+    account1 = Account()
+    assert account1.transactions == []
