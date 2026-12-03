@@ -26,6 +26,9 @@ class Transaction(): # represents a single monetary transaction
     def __repr__(self): # Create the __repr__ representation for the transaction class
         return f"repr:Transaction Date: {self.timestamp!r} Transaction amount:{self.amount!r})"
 
+class Account():
+    pass
+
 def main():
     transaction1 = Transaction(10, )
     print(transaction1)

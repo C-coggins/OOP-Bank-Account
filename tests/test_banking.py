@@ -4,7 +4,7 @@ Dec 3 2026
 
 This is the Test Suite for the banking.py program
 '''
-from banking import Transaction
+from banking import Account, Transaction
 import pytest
 from datetime import datetime
 
@@ -27,3 +27,7 @@ def test_valid_pass_TimeStamp(): # Verify a timestamp can be passed
 def test_valid_pass_noTimeStamp(): #Verify if no timestamp is passed return datetime.now
     transasction1 = Transaction(100, )
     assert transasction1.timestamp == datetime.now().strftime("%Y-%m-%d")
+
+def test_call_account():
+    account1 = Account()
+    assert True
