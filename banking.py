@@ -8,6 +8,8 @@ This program creates the back end functionality to implement a basic Bank accoun
 class Transaction():
     def __init__(self, amount):
         self.amount = amount
+        if not isinstance(amount, (int, float)) or isinstance(amount, bool):
+            raise TypeError(f"Expected a numeric value")
 
     def __str__(self):
         return f"str:,{self.amount:.2f}"
