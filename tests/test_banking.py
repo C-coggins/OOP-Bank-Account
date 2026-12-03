@@ -69,3 +69,13 @@ def test_list_transactions():
  (-50, '2026-12-03'),
  (200, '2026-12-03'),
  (-100, 'Jan 01 2026')]
+
+def test_Multiple_accounts(): # Verify Multiple accounts can be created and used
+    account1 = Account()
+    account1.deposit(100)
+    account1.withdrawl(75)
+    account2 = Account()
+    account2.deposit(50)
+    account2.withdrawl(25)
+    assert account1.list_transactions() == [(100,'2026-12-03'),(-75,'2026-12-03')]
+    assert account2.list_transactions() == [(50,'2026-12-03'),(-25,'2026-12-03')]

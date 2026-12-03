@@ -37,7 +37,6 @@ class Account(): #represents a single account
         if amount <= 0: # verify amount must be positive for a deposit to occur
             raise ValueError("Withdrawal amount must be greater than zero.") # raise value error is amount is negative
         self.transactions.append((transaction.amount, transaction.timestamp)) # append the trnsaction object to the teansaction list
-        print(f'{self.transactions}')
 
     def balance(self): #define the balance method
         return sum(transaction[0] for transaction in self.transactions) #returns the sum of all transactions in the transactions list
@@ -47,7 +46,6 @@ class Account(): #represents a single account
             raise ValueError("Withdrawal amount must be greater than zero.") # raise value error is amount is negative
         transaction = Transaction(-amount, timestamp)  # create the transaction object NOTE the negative for a withdrawl
         self.transactions.append((transaction.amount, transaction.timestamp)) # append the trnsaction object to the teansaction list
-        print(f'{self.transactions}')
 
     def list_transactions(self): #creates the method to retrieve the transactions list
 
@@ -55,14 +53,20 @@ class Account(): #represents a single account
 
 def main():
     account1 = Account()
+    account2 = Account()
     account1.deposit(100, )
-    balance1 = account1.balance()
-    print(f'Account 1 balance: {balance1}')
     account1.withdrawl(50, )
     balance1 = account1.balance()
     print(f'Account 1 balance: {balance1}')
-    list = account1.list_transactions()
-    print(*list, sep='\n')
+    list1 = account1.list_transactions()
+    print(*list1, sep='\n')
+
+    account2.deposit(200, )
+    account2.withdrawl(180, )
+    balance2 = account2.balance()
+    print(f'Account 1 balance: {balance2}')
+    list2 = account2.list_transactions()
+    print(*list2, sep='\n')
 
 
 if (__name__ == "__main__"):
