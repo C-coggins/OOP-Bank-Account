@@ -49,6 +49,10 @@ class Account(): #represents a single account
         self.transactions.append((transaction.amount, transaction.timestamp)) # append the trnsaction object to the teansaction list
         print(f'{self.transactions}')
 
+    def list_transactions(self): #creates the method to retrieve the transactions list
+
+        return self.transactions # Returns the transactions list
+
 def main():
     account1 = Account()
     account1.deposit(100, )
@@ -57,6 +61,9 @@ def main():
     account1.withdrawl(50, )
     balance1 = account1.balance()
     print(f'Account 1 balance: {balance1}')
+    list = account1.list_transactions()
+    print(*list, sep='\n')
+
 
 if (__name__ == "__main__"):
     main()

@@ -58,3 +58,14 @@ def test_call_withdrawl(): # Verify withdrawl add a negative value to the transa
     account1.withdrawl(100)
     account1.deposit(200)
     assert [x[0] for x in account1.transactions] == [-100, 200]
+
+def test_list_transactions():
+    account1 = Account()
+    account1.deposit(100)
+    account1.withdrawl(50)
+    account1.deposit(200)
+    account1.withdrawl(100, "Jan 01 2026")
+    assert account1.list_transactions() == [(100, '2026-12-03'),
+ (-50, '2026-12-03'),
+ (200, '2026-12-03'),
+ (-100, 'Jan 01 2026')]
