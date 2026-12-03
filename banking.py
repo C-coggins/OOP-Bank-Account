@@ -37,11 +37,19 @@ class Account(): #represents a single account
         self.transactions.append((transaction.amount, transaction.timestamp)) # append the trnsaction object to the teansaction list
         print(f'{self.transactions}')
 
+    def balance(self): #define the balance method
+        return sum(transaction[0] for transaction in self.transactions) #returns the sum of all transactions in the transactions list
+
+
+
 def main():
     account1 = Account()
     account1.deposit(100, )
+    balance1 = account1.balance()
+    print(f'Account 1 balance: {balance1}')
     account1.deposit(150, )
-
+    balance1 = account1.balance()
+    print(f'Account 1 balance: {balance1}')
 
 if (__name__ == "__main__"):
     main()
