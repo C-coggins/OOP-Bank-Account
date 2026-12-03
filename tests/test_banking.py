@@ -36,7 +36,7 @@ def test_call_account_empty_transactions(): # Verify the account call returns an
     account1 = Account()
     assert account1.transactions == []
 
-def test_call_account_multi_transactions(): #Verify mulitple transactions can be made and returned
+def test_call_account_multi_deposit_transactions(): #Verify mulitple transactions can be made and returned
     account1 = Account()
     account1.deposit(100)
     account1.deposit(150)
@@ -47,3 +47,9 @@ def test_call_balance(): #Verify balance return from multiple transactions
     account1.deposit(100)
     account1.deposit(200)
     assert account1.balance() == 300
+
+def test_negative_deposit_amount():
+    account1 = Account()
+    with pytest.raises(ValueError):
+        account1.deposit(-100)
+

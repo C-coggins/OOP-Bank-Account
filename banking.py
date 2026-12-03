@@ -34,6 +34,8 @@ class Account(): #represents a single account
 
     def deposit(self, amount,timestamp = None): #define deposit method, takes the account, an ammount, and the otional timestamps as parameters
         transaction = Transaction(amount,timestamp) # cretae the transaction object
+        if amount <= 0: # verify amount must be positive for a deposit to occur
+            raise ValueError("Withdrawal amount must be greater than zero.") # raise value error is amount is negative
         self.transactions.append((transaction.amount, transaction.timestamp)) # append the trnsaction object to the teansaction list
         print(f'{self.transactions}')
 
