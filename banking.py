@@ -52,21 +52,21 @@ class Account(): #represents a single account
         return self.transactions # Returns the transactions list
 
 def main():
-    account1 = Account()
-    account2 = Account()
-    account1.deposit(100, )
-    account1.withdrawl(50, )
-    balance1 = account1.balance()
-    print(f'Account 1 balance: {balance1}')
-    list1 = account1.list_transactions()
-    print(*list1, sep='\n')
+    account1 = Account() # create account 11
+    account2 = Account() # Create account 2
+    account1.deposit(100, ) #preform a deposit
+    account1.withdrawl(50, ) #Perform a withdrawl
+    balance1 = account1.balance() # get the balance
+    print(f'Account 1 balance: {balance1}') #print the balance
+    list1 = account1.list_transactions() # get the transactions list
+    print(*list1, sep='\n') #print the transactions list
 
-    account2.deposit(200, )
-    account2.withdrawl(180, )
-    balance2 = account2.balance()
-    print(f'Account 1 balance: {balance2}')
-    list2 = account2.list_transactions()
-    print(*list2, sep='\n')
+    account2.deposit(100, ) #preform a deposit
+    account2.withdrawl(50, ) #Perform a withdrawl
+    balance2 = account1.balance() # get the balance
+    print(f'Account 2 balance: {balance2}') #print the balance
+    list2 = account2.list_transactions() # get the transactions list
+    print(*list2, sep='\n') #print the transactions list
 
 
 if (__name__ == "__main__"):

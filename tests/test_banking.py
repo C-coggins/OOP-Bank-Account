@@ -13,22 +13,22 @@ def test_call_transaction(): # Verify the Class can be called
     assert True
 
 def test_valid_pass_Amount(): # Verify an amount can be passed
-    transasction1 = Transaction(100)
-    assert transasction1.amount == 100
+    transaction1 = Transaction(100)
+    assert transaction1.amount == 100
 
 def test_pass_invalid_Amount_type(): # Verify if invalid string is passed
     with pytest.raises(TypeError):
-        transasction1 = Transaction('100')
+        transaction1 = Transaction('100')
 
 def test_valid_pass_TimeStamp(): # Verify a timestamp can be passed
-    transasction1 = Transaction(100, "Jan 01 2027")
-    assert transasction1.timestamp == "Jan 01 2027"
+    transaction1 = Transaction(100, "Jan 01 2027")
+    assert transaction1.timestamp == "Jan 01 2027"
 
 def test_valid_pass_noTimeStamp(): # Verify if no timestamp is passed return datetime.now
-    transasction1 = Transaction(100, )
-    assert transasction1.timestamp == datetime.now().strftime("%Y-%m-%d")
+    transaction1 = Transaction(100, )
+    assert transaction1.timestamp == datetime.now().strftime("%Y-%m-%d")
 
-def test_call_account(): # verify the account calss can be called
+def test_call_account(): # verify the account class can be called
     account1 = Account()
     assert True
 
@@ -36,7 +36,7 @@ def test_call_account_empty_transactions(): # Verify the account call returns an
     account1 = Account()
     assert account1.transactions == []
 
-def test_call_account_multi_deposit_transactions(): #Verify mulitple transactions can be made and returned
+def test_call_account_multi_deposit_transactions(): #Verify multiple transactions can be made and returned
     account1 = Account()
     account1.deposit(100)
     account1.deposit(150)
@@ -59,7 +59,7 @@ def test_call_withdrawl(): # Verify withdrawl add a negative value to the transa
     account1.deposit(200)
     assert [x[0] for x in account1.transactions] == [-100, 200]
 
-def test_list_transactions():
+def test_list_transactions(): # verify the transactions list
     account1 = Account()
     account1.deposit(100)
     account1.withdrawl(50)
