@@ -6,16 +6,24 @@ This is the Test Suite for the banking.py program
 '''
 from banking import Transaction
 import pytest
+from datetime import datetime
 
-def test_call_transaction():
+
+def test_call_transaction(): # Verify the Class can be called
     assert True
 
-def test_valid_pass_Amount():
+def test_valid_pass_Amount(): # Verify an amount can be passed
     transasction1 = Transaction(100)
     assert transasction1.amount == 100
 
-def test_pass_invalid_Amount_type():
+def test_pass_invalid_Amount_type(): # Verify if invalid string is passed
     with pytest.raises(TypeError):
         transasction1 = Transaction('100')
 
+def test_valid_pass_TimeStamp(): # Verify a timestamp can be passed
+    transasction1 = Transaction(100, "Jan 01 2027")
+    assert transasction1.timestamp == "Jan 01 2027"
 
+def test_valid_pass_noTimeStamp(): #Verify if no timestamp is passed return datetime.now
+    transasction1 = Transaction(100, )
+    assert transasction1.timestamp == datetime.now().strftime("%Y-%m-%d")
