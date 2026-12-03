@@ -48,8 +48,13 @@ def test_call_balance(): #Verify balance return from multiple transactions
     account1.deposit(200)
     assert account1.balance() == 300
 
-def test_negative_deposit_amount():
+def test_negative_deposit_amount(): # in anticipation of withdrawl code, verify amount is a positive number
     account1 = Account()
     with pytest.raises(ValueError):
         account1.deposit(-100)
 
+def test_call_withdrawl(): # Verify withdrawl add a negative value to the transactions list
+    account1 = Account()
+    account1.withdrawl(100)
+    account1.deposit(200)
+    assert [x[0] for x in account1.transactions] == [-100, 200]

@@ -42,14 +42,19 @@ class Account(): #represents a single account
     def balance(self): #define the balance method
         return sum(transaction[0] for transaction in self.transactions) #returns the sum of all transactions in the transactions list
 
-
+    def withdrawl(self, amount,timestamp = None): #define deposit method, takes the account, an ammount, and the otional timestamps as parameters
+        if amount <= 0: # verify amount is positive negative to be added later
+            raise ValueError("Withdrawal amount must be greater than zero.") # raise value error is amount is negative
+        transaction = Transaction(-amount, timestamp)  # create the transaction object NOTE the negative for a withdrawl
+        self.transactions.append((transaction.amount, transaction.timestamp)) # append the trnsaction object to the teansaction list
+        print(f'{self.transactions}')
 
 def main():
     account1 = Account()
     account1.deposit(100, )
     balance1 = account1.balance()
     print(f'Account 1 balance: {balance1}')
-    account1.deposit(150, )
+    account1.withdrawl(50, )
     balance1 = account1.balance()
     print(f'Account 1 balance: {balance1}')
 
