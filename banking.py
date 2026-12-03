@@ -7,24 +7,23 @@ This program creates the back end functionality to implement a basic Bank accoun
 
 from datetime import datetime
 
-class Transaction():
-    def __init__(self, amount,timestamp = None):
-        self.amount = amount
-        self.timestamp = timestamp
+class Transaction(): # represents a single monetary transaction
+    def __init__(self, amount,timestamp = None): # Represents a single instance of a single transaction
+        self.amount = amount # copy the amount passed to the self instance
 
-        if not isinstance(amount, (int, float)) or isinstance(amount, bool):
-            raise TypeError(f"Expected a numeric value")
 
-        if timestamp is None:
-            self.timestamp = datetime.now().strftime("%Y-%m-%d")
+        if not isinstance(amount, (int, float)) or isinstance(amount, bool): # Verify the amount Passed is a Numeric
+            raise TypeError(f"Expected a numeric value") # Raise a type Error if not Numeric
+
+        if timestamp is None: # check is timestamp was passed in
+            self.timestamp = datetime.now().strftime("%Y-%m-%d") # Set the timestamp to datetime.now if no passed in
         else:
-            self.timestamp = timestamp
+            self.timestamp = timestamp  # copy the timestamp passed to the self instance
 
-
-    def __str__(self):
+    def __str__(self): # Create the __str__ representation for the transaction class
         return f"str:,{self.timestamp} {self.amount:.2f}"
 
-    def __repr__(self):
+    def __repr__(self): # Create the __repr__ representation for the transaction class
         return f"repr:Transaction Date: {self.timestamp!r} Transaction amount:{self.amount!r})"
 
 def main():
